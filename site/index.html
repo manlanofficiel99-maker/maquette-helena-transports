@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Maquette de site, Hélèna Transports</title>
+<meta name="description" content="Maquette de démonstration non officielle proposée à Hélèna Transports.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maquette de site, Hélèna Transports">
+<meta property="og:description" content="Maquette non officielle : un car en 3D, les horaires, les tarifs et la réservation.">
+<meta property="og:url" content="https://manlanofficiel99-maker.github.io/maquette-helena-transports/">
+<meta property="og:image" content="https://manlanofficiel99-maker.github.io/maquette-helena-transports/assets/img/partage.jpg">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#07162f">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<link rel="stylesheet" href="assets/css/demo.css">
+<script src="assets/js/demo.js" defer></script>
+</head>
+<body class="loading">
+<a class="skip" href="#horaires">Aller aux horaires</a>
+<div class="loader" aria-hidden="true"><img src="assets/img/logo.webp" width="572" height="218" alt=""><i></i></div>
+<p class="maquette">Maquette non officielle, proposée à Hélèna Transports</p>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top" id="haut">
+  <a class="logo" href="#haut" aria-label="Hélèna Transports, accueil"><img src="assets/img/logo.webp" width="572" height="218" alt="Hélèna Transports SARL, Voyageons simplement"></a>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <a href="#car">Le car</a><a href="#horaires">Horaires</a><a href="#colis">Colis</a><a href="#agences">Agences</a>
+    <a class="btn btn-gold" href="#reserver">Réserver</a>
+  </nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+</header>
+
+<main>
+  <section class="hero" data-stage="hero">
+    <div class="hero-in">
+      <h1><span class="ln"><span>Voyageons</span></span> <span class="ln"><span>simplement.</span></span></h1>
+      <p class="lead">Ouaga, Bobo, Gaoua, Batié&nbsp;: un car climatisé, deux chauffeurs par voyage et une place à votre nom.</p>
+      <div class="cta"><a class="btn btn-gold" href="#reserver">Réserver ma place</a><a class="btn btn-line" href="#horaires">Voir les horaires</a></div>
+      <p class="next" id="next" aria-live="polite"></p>
+    </div>
+    <p class="cue" aria-hidden="true"><i></i>Faites défiler, le car démarre</p>
+  </section>
+
+  <section class="stage scan" id="car" data-stage="scan" aria-label="Le car">
+    <div class="pin">
+      <div class="steps">
+        <article data-k="1.02,1.29"><h2>On vous ouvre le car.</h2><p>55 places, un couloir dégagé. Continuez à défiler&nbsp;: la carrosserie s’efface.</p></article>
+        <article data-k="1.29,1.5"><h2>Au frais jusqu’au dernier rang.</h2><p>La climatisation couvre toute la cabine, de Ouaga jusqu’à votre arrêt.</p></article>
+        <article data-k="1.5,1.7"><h2>Connecté, chargé.</h2><p>Wi-Fi à bord et ports USB&nbsp;: votre téléphone arrive aussi en forme que vous.</p></article>
+        <article data-k="1.7,1.9"><h2>Six caméras, deux chauffeurs.</h2><p>Des caméras embarquées et un relais au volant à chaque voyage. Vous pouvez dormir.</p></article>
+      </div>
+      <div class="tag" id="tag" aria-hidden="true"><i></i><b></b></div>
+    </div>
+  </section>
+
+  <section class="stage route" data-stage="route" aria-label="La ligne Ouagadougou Batié">
+    <div class="pin">
+      <div class="steps"><article data-k="1.97,2.11"><h2>Cap au Sud-Ouest.</h2><p>Chaque jour, un car descend de la capitale jusqu’à Batié. Roulez avec lui.</p></article></div>
+      <div class="hud" aria-hidden="true"><p class="town"><span id="town">Ouagadougou</span><small id="fare"></small></p><ol id="rail"></ol></div>
+    </div>
+  </section>
+
+  <section class="solid horaires" id="horaires">
+    <div class="wrap">
+      <h2 class="big rv">Quand partez-vous&nbsp;?</h2>
+      <div class="times">
+        <div class="board">
+          <fieldset class="seg"><legend>Ligne</legend>
+            <label><input type="radio" name="ligne" value="bobo" checked><span>Ouaga – Bobo</span></label>
+            <label><input type="radio" name="ligne" value="batie"><span>Ouaga – Batié</span></label></fieldset>
+          <div class="dir"><p id="dir" aria-live="polite"></p><button type="button" class="btn btn-ghost" id="swap">Inverser le sens</button></div>
+          <div id="slots" class="slots"></div>
+          <a class="btn btn-gold wide" id="bookline" href="#reserver">Réserver sur cette ligne</a>
+        </div>
+        <figure class="map"><svg id="map" viewBox="0 0 640 560" role="img" aria-label="Schéma des deux lignes : Ouagadougou, Boromo, Houndé, Bobo-Dioulasso, et Ouagadougou, Boromo, Pâ, Dano, Diébougou, Gaoua, Batié"></svg></figure>
+      </div>
+      <div class="fares"><h3 id="farehead"></h3><dl id="fares"></dl>
+        <p class="note">Horaires publiés par la compagnie en octobre 2026. Tarifs relevés en agence et lors du lancement&nbsp;: confirmez-les par téléphone avant de partir.</p></div>
+    </div>
+  </section>
+
+  <section class="solid cabine">
+    <figure class="cab"><img class="plx" src="assets/img/cabine.webp" width="1400" height="1866" loading="lazy" alt="Allée centrale d’un car Hélèna Transports, sièges bleus capitonnés de chaque côté"></figure>
+    <div class="cab-t"><h2 class="big rv">Et voici la vraie cabine.</h2><p>Sièges capitonnés, rampe lumineuse au plafond, écran au-dessus de l’allée. La maquette s’arrête ici, le voyage commence.</p>
+      <p class="score"><strong>4,8<small>/5</small></strong><span>sur Google, 12&nbsp;avis de voyageurs.<br>«&nbsp;Leur trajet est bien étudié&nbsp;», écrit Aboubakar O.</span></p></div>
+  </section>
+
+  <section class="solid colis" id="colis">
+    <div class="wrap colis-in">
+      <div><h2 class="big rv">Vos colis prennent le même car.</h2>
+        <p class="lead">Déposez en agence à Ouaga, retirez à l’arrivée. Nos équipes chargent dès la veille pour partir à l’heure.</p>
+        <ul class="what"><li><b>Courrier urgent</b>Documents, dossiers, plis</li><li><b>Colis et marchandises</b>Du carton au ballot</li><li><b>Deux-roues</b>Motos acceptées, tarif en agence</li></ul>
+        <a class="btn btn-blue" href="tel:+22651368989">Appeler l’agence de Ouaga</a></div>
+      <figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/chargement.webp" data-src="assets/video/chargement.mp4" aria-label="L’équipe charge le car à la gare de Bobo-Dioulasso"></video><button type="button" class="play" aria-label="Mettre la vidéo en pause"></button><figcaption>Chargement la veille du départ, gare de Bobo</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="solid photos" aria-label="La compagnie en images">
+    <div class="wrap"><h2 class="big rv">Sur la route, en vrai.</h2></div>
+    <div class="grid">
+      <figure class="g1"><img src="assets/img/flotte-aube.webp" width="1800" height="1200" loading="lazy" alt="Quatre cars Hélèna Transports roulant de front au lever du jour"></figure>
+      <figure class="g2"><video muted loop playsinline preload="none" poster="assets/video/en-position.webp" data-src="assets/video/en-position.mp4" aria-label="Travelling entre deux cars à la gare"></video><button type="button" class="play" aria-label="Mettre la vidéo en pause"></button></figure>
+      <figure class="g3"><img src="assets/img/equipe.webp" width="1100" height="618" loading="lazy" alt="L’équipe Hélèna Transports en tee-shirts et casquettes de la compagnie"><figcaption>L’équipe</figcaption></figure>
+      <figure class="g4"><img src="assets/img/livree.webp" width="720" height="1208" loading="lazy" alt="Flanc bleu et blanc d’un car avec le logo Hélèna Transports"></figure>
+      <figure class="g5"><img src="assets/img/terrain.webp" width="1100" height="826" loading="lazy" alt="Remise d’un prix par un représentant de la compagnie lors d’une cérémonie"><figcaption>Aux côtés des écoles, octobre 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="solid agences" id="agences">
+    <div class="wrap">
+      <div class="ag-head"><h2 class="big rv">Quatre villes, une voix au bout du fil.</h2></div>
+      <div class="ag">
+        <figure class="siege"><img src="assets/img/siege-balkuy.webp" width="1200" height="800" loading="lazy" alt="Le siège de Hélèna Transports à Balkuy, façade blanche et bleue de quatre étages"><figcaption>Le siège, à Balkuy</figcaption></figure>
+        <div class="ag-list">
+          <article><h3>Ouagadougou</h3><p>Balkuy, route de Pô, à 150&nbsp;m de la station Shell vers le terrain de golf. Embarquement aussi à Gounghin.</p><p class="tel"><a href="tel:+22651368989">51 36 89 89</a><a href="tel:+22674586234">74 58 62 34</a></p><a class="lien" href="https://maps.app.goo.gl/iSKA1CeybeC5Mdhq6" target="_blank" rel="noopener noreferrer">Itinéraire sur Google Maps</a></article>
+          <article><h3>Bobo-Dioulasso</h3><p>Secteur 5, à côté de l’OST, à 100&nbsp;m de la direction des transports. Embarquement aussi à l’Escale du&nbsp;24.</p><p class="tel"><a href="tel:+22653789696">53 78 96 96</a><a href="tel:+22674311788">74 31 17 88</a></p></article>
+          <article><h3>Gaoua</h3><p>Appelez l’agence pour le point d’embarquement.</p><p class="tel"><a href="tel:+22677896484">77 89 64 84</a><a href="tel:+22668158693">68 15 86 93</a></p></article>
+          <article><h3>Batié</h3><p>Départ de la gare. Appelez l’agence pour vous repérer.</p><p class="tel"><a href="tel:+22672452545">72 45 25 45</a><a href="tel:+22657804209">57 80 42 09</a></p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro" id="reserver" data-stage="outro">
+    <div class="wrap">
+      <div class="book">
+        <h2>Votre place, ce soir ou demain.</h2>
+        <p class="hint">Les champs marqués * sont obligatoires. Rien n’est débité&nbsp;: l’agence vous confirme la place.</p>
+        <form id="form" novalidate>
+          <div class="row"><div class="f"><label for="from">Départ *</label><select id="from" name="from" required></select></div>
+          <div class="f"><label for="to">Arrivée *</label><select id="to" name="to" required></select></div></div>
+          <div class="row"><div class="f"><label for="date">Date *</label><input id="date" name="date" type="date" required aria-describedby="e-date"><p class="err" id="e-date" role="alert"></p></div>
+          <div class="f"><label for="seats">Places *</label><select id="seats" name="seats" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+          <div class="f"><label for="slot">Départ souhaité *</label><select id="slot" name="slot" required aria-describedby="e-slot"></select><p class="err" id="e-slot" role="alert"></p></div>
+          <div class="f"><label for="name">Votre nom *</label><input id="name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+          <button class="btn btn-blue wide" type="submit">Préparer ma demande</button>
+        </form>
+        <div class="ticket" id="ticket" hidden tabindex="-1" aria-label="Votre demande de réservation">
+          <p class="t-r"><b id="t-from"></b><i></i><b id="t-to"></b></p>
+          <dl><div><dt>Date</dt><dd id="t-date"></dd></div><div><dt>Départ</dt><dd id="t-slot"></dd></div><div><dt>Voyageur</dt><dd id="t-name"></dd></div><div><dt>Total indicatif</dt><dd id="t-price"></dd></div></dl>
+          <a class="btn btn-gold wide" id="sms" href="#">Envoyer par SMS</a>
+          <div class="t-b"><a class="btn btn-ghost" id="call" href="#">Appeler</a><button class="btn btn-ghost" id="copy" type="button">Copier</button><button class="btn btn-ghost" id="edit" type="button">Modifier</button></div>
+          <p class="t-n" id="t-n" aria-live="polite"></p>
+        </div>
+        <noscript><p>Réservez par téléphone au 51 36 89 89 (Ouaga) ou au 53 78 96 96 (Bobo).</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot solid">
+  <div class="wrap foot-in">
+    <div><img src="assets/img/logo.webp" width="572" height="218" alt="Hélèna Transports SARL" loading="lazy"></div>
+    <nav aria-label="Voyager"><h2>Voyager</h2><a href="#car">Le car</a><a href="#horaires">Horaires et tarifs</a><a href="#reserver">Réserver</a><a href="#colis">Envoyer un colis</a></nav>
+    <nav aria-label="Contact"><h2>Contact</h2><a href="tel:+22653945454">53 94 54 54</a><a href="mailto:helenatransports36@gmail.com">helenatransports36@gmail.com</a><a href="#agences">Nos agences</a></nav>
+    <nav aria-label="Suivre"><h2>Suivre</h2><a href="https://www.facebook.com/p/H%C3%A9l%C3%A8na-Transports-61576288317498/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/helenatransports/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="wrap legal">Hélèna Transports SARL, BP 1316, Balkuy, Ouagadougou, Burkina Faso. Cette page est une maquette de démonstration : ce n’est pas le site officiel de la compagnie et aucune réservation n’y est enregistrée.</p>
+</footer>
+<div class="dock" id="dock"><a class="btn btn-line" href="tel:+22651368989">Appeler</a><a class="btn btn-gold" href="#reserver">Réserver</a></div>
+</body>
+</html>

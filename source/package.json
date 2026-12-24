@@ -1,0 +1,2 @@
+{ "name": "helena-transports", "private": true, "scripts": { "build": "esbuild main.js --bundle --minify --format=iife --target=es2022 --outfile=../site/assets/js/app.js" },
+  "dependencies": { "gsap": "^3.13.0", "three": "0.188.0" }, "devDependencies": { "esbuild": "0.28.2" } }
